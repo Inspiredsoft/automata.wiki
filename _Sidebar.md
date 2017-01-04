@@ -4,4 +4,4 @@
 
 [[Automata Definition via XML]]
 
-[[Automa Definition via API]]
+[[Automata Definition via API]]
