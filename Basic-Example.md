@@ -54,8 +54,8 @@ execute a _submit_ to the workflow using the context generated and print the rea
 
 The _submit_ method find the first applicable transition from the current item state ad _fire_ the transition. A transition is applicable if it has no condition or if the condition is evaluated as _TRUE_. In our case form state **A** we have one transition only (**From_A_To_B**) with condition _return true;_ so the transition is selected and fired. Therefore the associated action is executed and the item land to the state **B**. The consolle shows:
 
-    Going to B
-    State B
+    Going to B <-- printed by the action
+    State B    <-- printed by the system out
 
 The last peace of code is similar to the previous one but the current item state is **B** and the only available transition id **From_B_To_A** so the item return to the state **A**. The consolle shows:
 
