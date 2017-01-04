@@ -13,4 +13,4 @@ A specific _WorkflowBuilder_ class is provided by the framework to create a Work
 
 The workflow created is named _test_ and has two states (**A** and **B**) and two transition: one from **A** to **B** and the second one from **B** to **A**. The transition from **A** to **B** has a condition which is always evaluated as _TRUE_ (_return true;_). Both the transition have an action that print a specialized message (_println '...';_).
 
-![FSM_A_B](https://cloud.githubusercontent.com/assets/3941297/21650067/20b53568-d2a4-11e6-88ce-7dbcdde7933e.png)
+![FSM_A_B](https://cloud.githubusercontent.com/assets/3941297/21650067/20b53568-d2a4-11e6-88ce-7dbcdde7933e.png){:height="36px" width="36px"}
