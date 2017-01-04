@@ -44,3 +44,15 @@ Then the code:
     WorkflowContext context = new WorkflowContext( item );
 
 create a _context_ that is necessary to manage the item using the workflow manager. 
+
+Finally the code:
+    
+    State state = manager.submit( wf, context );
+    System.out.println( state.getDescription() );
+
+execute a _submit_ to the workflow using the context generated and print the reached status description. 
+
+The _submit_ method find the first applicable transition from the current item state ad _fire_ the transition. A transition is applicable if it has no condition or if the condition is evaluated as _TRUE_. In our case form state **A** we have one transition only (**From_A_To_B**) with condition _return true;_ so the transition is selected and fired. Therefore the associated action is executed and the item land to the state **B**. The consolle shows:
+
+    Going to B
+    State B
