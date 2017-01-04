@@ -45,3 +45,5 @@ A State can have one or more Transition to other automata State (unless it is a 
 * _description_: the description of the transition (optional).
 
 A Transition can have one condition for its execution (_**condition**_ tag) and one or more action to execute if the transition is fired (_**action**_ tag). Condition and Actions are simple groovy script but the condition script should always return a boolean result. 
+
+Three XML workflow definition can be found in the [resource section](https://github.com/Inspiredsoft/automata/tree/master/src/test/resources) of the test folder. These three workflow are used in the example source code provided in framework and discussed in the other section of the wiki.
