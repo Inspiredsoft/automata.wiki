@@ -26,11 +26,16 @@ A basic example XML for an automata is:
     </workflow>	
 
 
-The root tag in the XML is the _**workflow**_ tag having the attribute:
+The root tag in the XML is the _**workflow**_ tag having the attributes:
 * _name_: the name of the workflow (should be unique over all the automata);
 * _start_: the name of the first step of the workflow;
 * _itemName_: the name of the workflow item referenced in the groovy script (optional). If not defined the item name is simply _item_.
 
-A Workflow can define one or more State using the _**state**_ tag, having as attribute:
+A Workflow can define one or more State using the _**state**_ tag, having as attributes:
 * _name_: the name of the state;
 * _description_: description of the state (optional).
+
+A State can have one or more Transition to other automata State (unless it is a final state). Transitions are defined using a _**transition**_ tag, having as attributes:
+* _name_: the transition name (must be unique inside a state);
+* _to_: the state reached by the transition;
+* _description_: the description of the transition (optional).
