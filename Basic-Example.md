@@ -32,7 +32,15 @@ Lets show a basic example using the workflow created by the _WorkflowBuilder_ an
 
 The [_Item_](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/builder/Item.java) is a POJO class implementing _WorkItem_ interface. Therefore it has a _state_ String property used to track the object state and managed using the workflow _testwf_.
 
-The code
+The code:
+
     Item item = new Item();
     wf.start(item);
+
 create a new _item_ ad sets the initial state according to the workflow, that is the **A** state.
+
+Then the code:
+
+    WorkflowContext context = new WorkflowContext( item );
+
+create a _context_ that is necessary to manage the item using the workflow manager. 
