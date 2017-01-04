@@ -5,3 +5,5 @@
 [[Automata Definition via XML]]
 
 [[Automata Definition via API]]
+
+[[Basic Example]]
