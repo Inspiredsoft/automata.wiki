@@ -2,4 +2,4 @@
 
 [[Maven Dependency]]
 
-[[Automata Definition]]
+[[Automata Definition via XML]]
