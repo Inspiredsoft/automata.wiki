@@ -20,7 +20,11 @@ A basic example XML for an automata is:
                 <action>
                     GROOVY SCRIPT
                 </action>
+                <action>
+                    GROOVY SCRIPT
+                </action>
              </transition>
+             ....
         </state>
         ....
     </workflow>	
@@ -39,3 +43,5 @@ A State can have one or more Transition to other automata State (unless it is a 
 * _name_: the transition name (must be unique inside a state);
 * _to_: the state reached by the transition;
 * _description_: the description of the transition (optional).
+
+A Transition can have one condition for its execution (_**condition**__ tag) and one or more action to execute if the transition is fired (_**action**_ tag).
