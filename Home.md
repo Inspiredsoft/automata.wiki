@@ -1,3 +1,3 @@
-Inspired Automata is a java framework to implement a Finite State Machine (from Automata Theory). It is designed to implement simple workflow to manage the state of an object in complex java application.
+Inspired Automata is a java framework to implement a Finite State Machine (from Automata Theory). It is designed to implement simple workflow to manage the state of an object in complex java application. The object can be a simple POJO implementing the interface [_WorkItem_](https://github.com/Inspiredsoft/automata/blob/master/src/main/java/it/inspired/automata/model/WorkItem.java) or [_ExtendedWorkItem_](https://github.com/Inspiredsoft/automata/blob/master/src/main/java/it/inspired/automata/model/ExtendedWorkItem.java).
 
 Check the other sections in this wiki (see the menù on the right) for a deep explanation ad example of how Automata can be proficiently used.
