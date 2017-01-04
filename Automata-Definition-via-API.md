@@ -10,3 +10,5 @@ A specific _WorkflowBuilder_ class is provided by the framework to create a Work
         .addAction( "From_A_To_B", "println 'Going to B';" )
         .addAction( "From_B_To_A", "println 'Going back to A';" )
         .build();
+
+The workflow created is named _test_ and has two states, A and B, and two transition, one from A to B and the second one from B to A. The transition from A to B has a condition which is always evaluated as TRUE (_return true;_). Both the transition have an action that print a specialized message.
