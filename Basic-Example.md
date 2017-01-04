@@ -56,3 +56,8 @@ The _submit_ method find the first applicable transition from the current item s
 
     Going to B
     State B
+
+The last peace of code is similar to the previous one but the current item state is **B** and the only available transition id **From_B_To_A** so the item return to the state **A**. The consolle shows:
+
+    Going back to A
+    State A
