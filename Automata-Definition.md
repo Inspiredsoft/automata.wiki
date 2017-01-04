@@ -5,15 +5,15 @@ A basic example XML for an automata is:
     <workflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:noNamespaceSchemaLocation="../../main/resources/inspired-fsm.xsd"
             name="WORKFLOW_NAME" 
-            start="FIRST_SPET_NAME" 
+            start="FIRST_STATE_NAME" 
             itemName="ITEM_NAME">
         <state 
-                name="STEP_NAME" 
-                description="STEP_DESCRIPTION">
+                name="STATE_NAME" 
+                description="STATE_DESCRIPTION">
             <transition 
-                    to="STEP_NAME" 
+                    to="STATE_NAME" 
                     name="NAME_OF_THE_TRANSITION" 
-                    description="DESCRIPTION">
+                    description="DESCRIPTION_OF_THE_TRANSITION">
                 <condition>
                     GROOVY SCRIPT	
                 </condition>
@@ -26,7 +26,11 @@ A basic example XML for an automata is:
     </workflow>	
 
 
-The first tag is the <workflow> tag having the attribute:
+The root tag in the XML is the _**workflow**_ tag having the attribute:
 * _name_: the name of the workflow (should be unique over all the automata);
 * _start_: the name of the first step of the workflow;
 * _itemName_: the name of the workflow item referenced in the groovy script (optional). If not defined the item name is simply _item_.
+
+A Workflow can define one or more State using the _**state**_ tag, having as attribute:
+* _name_: the name of the state;
+* _description_: description of the state (optional).
