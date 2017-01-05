@@ -48,3 +48,6 @@ Finally we loop throughout the binary sequence using each digit (0/1) as transit
         state = manager.fire( state, String.valueOf( SEQUENCE.charAt( i ) ), context );
     }
     System.out.println( machine.state + ": " + state.getDescription() );
+
+# Test
+Change the string **SEQUENCE** to experiment different output.
