@@ -48,4 +48,12 @@ finally we start the workflow and submitting to fire the automatic transaction:
     poWorkFlow.start( order );
     workflowManager.submit( poWorkFlow, workFlowContext );
 
- 
+Since we have overridden the _toString()_ method of the entities Order and OrderHistory we can print the state information of the order:
+
+    System.out.println( order );
+    System.out.println( order.getHistories().get(0) );
+
+and the output in the consolle is:
+
+    Order for MacBook Pro approved in date 05/01/2017 05:37:35 with number 95436
+    CREATED from 05/01/2017 05:37:33 to 05/01/2017 05:37:35
