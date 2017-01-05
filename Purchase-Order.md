@@ -58,4 +58,29 @@ and the output in the consolle is:
     Order for MacBook Pro approved in date 05/01/2017 05:37:35 with number 95436
     CREATED from 05/01/2017 05:37:33 to 05/01/2017 05:37:35
 
-Try changing the budget to 15 to have a different output.
+The order is landed in the approval state according to the conditions associated to the transitions _**approve**_ and _**deny**_:
+
+    <transition to="APPROVED" name="approve" description="Approve order">
+        <condition>
+            <![CDATA[
+                return budget.value < 10;
+            ]]>
+        </condition>
+        <action>
+            order.number = (int)(Math.random()*100000);
+            order.approvalDate = new Date();
+        </action>
+    </transition>
+    <transition to="DENIED" name="deny" description="Deny order">
+        <condition>
+            <![CDATA[
+                return budget.value >= 10;
+            ]]>
+        </condition>
+        <action>
+            order.note ='Order denied';
+            order.cancelDate = new Date();
+        </action>
+    </transition>
+
+The approval date and the order number is generate by the action script associated to the _**approve**_ transition. Try changing the budget to 15 to have a different output.
