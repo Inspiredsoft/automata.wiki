@@ -23,5 +23,10 @@ In this section we experiments a finite state machine having a script action ass
     </workflow>
 
 # The Code
-The class [AutomaticDoor.java](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/ads/AutomaticDoor.java) uses this machine in the following way.
+The class [AutomaticDoor.java](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/ads/AutomaticDoor.java) uses this machine implementing a test case in the _main()_ method in that way:
+
+Firs of all we declare the _WorkflowManager_ using the implementation _ClasspathWorkflowManager_ that loads all the XML in the class path having _.fsm.xml_ as suffix.
+
+    /* Load all the FSM in the classpath */
+    WorkflowManager manager = new ClasspathWorkflowManager(); 
 
