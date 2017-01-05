@@ -29,12 +29,11 @@ First of all we create the Workflow Manager and load the XML describing the mach
 
     /* Load the FSM */
     WorkflowManager manager = new WorkflowManagerImpl();
-    manager.load( new File( FSM_PATH ) );
+    Workflow wf = manager.load( new File( FSM_PATH ) );
 
 Then we create the _WorkItem_ holding the state of the machine. For semplicity the ZeroRecognition class itself implements the _WorkItem_ interface. The starting state is set according to the workflow.
 
     /* Set the initial state */
     ZeroRecognition machine = new ZeroRecognition();
-    Workflow wf = manager.getWorkflow( "zeroRecognition" );
     State state = wf.start( machine );
 
