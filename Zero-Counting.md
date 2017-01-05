@@ -21,3 +21,6 @@ The XML that describe such kind of machine is the following:
         </state>
 
     </workflow>
+
+# The Code
+The java code that uses this finite state machine can be found in the [_test_](https://github.com/Inspiredsoft/automata/tree/master/src/test/) section of the source code. In particular the class [ZeroRecognition.java](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/recognition/ZeroRecognition.java) is the one we are going to describe. 
