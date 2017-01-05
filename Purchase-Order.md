@@ -1,0 +1,1 @@
+Finally we present a more complex example showing a real case where a finite stame machine can be user proficiently.
