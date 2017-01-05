@@ -1,4 +1,4 @@
-In this section we experiments a finite state machine having a script action associated to a transition. One again the example code can be found in the [_test_](https://github.com/Inspiredsoft/automata/tree/master/src/test) section of the source code. The FSM is described by the following XML and as you can see an action is define every time the door is opened or closed.
+In this section we experiments a finite state machine having a script action associated to a transition. One again the example code can be found in the [_test_](https://github.com/Inspiredsoft/automata/tree/master/src/test) section of the source code. The machine is described by the following XML and as you can see an action is define every time the door is opened or closed.
 
     <workflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xsi:noNamespaceSchemaLocation="../../main/resources/inspired-fsm.xsd"
@@ -21,3 +21,7 @@ In this section we experiments a finite state machine having a script action ass
         </state>
 
     </workflow>
+
+# The Code
+The class [AutomaticDoor.java](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/ads/AutomaticDoor.java) uses this machine in the following way.
+
