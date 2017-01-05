@@ -100,3 +100,13 @@ If the user wants to process the order an _invoce_ is needed by the workflow so 
     workFlowContext.setAttribute( "invoice", new Invoice( order, BigDecimal.TEN ) );
     state = workflowManager.fire( state, "process", workFlowContext );
 
+Finally we can show the history of the order using the following code:
+
+    for ( OrderHistory history : order.getHistories() ) {
+        System.out.println( history );
+    }
+
+generating the output:
+
+    CREATED from 05/01/2017 06:01:21 to 05/01/2017 06:01:26
+    APPROVED from 05/01/2017 06:01:26 to 05/01/2017 06:01:31
