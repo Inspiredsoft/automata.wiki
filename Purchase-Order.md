@@ -94,3 +94,9 @@ These transitions are executed by a user. As the purchasing department bought th
 The output will be:
 
     Transition from state APPROVED: [Process order (process: APPROVED -> PROCESSED), Calcel order (cancel: APPROVED -> CANCELLED)]
+
+If the user wants to process the order an _invoce_ is needed by the workflow so we have to set it on the workflow context. Then we can fire the transition:
+
+    workFlowContext.setAttribute( "invoice", new Invoice( order, BigDecimal.TEN ) );
+    state = workflowManager.fire( state, "process", workFlowContext );
+
