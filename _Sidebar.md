@@ -7,3 +7,5 @@
 [[Automata Definition via API]]
 
 [[Basic Example]]
+
+[[Fire vs Submit]]
