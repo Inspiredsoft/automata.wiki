@@ -30,3 +30,10 @@ Firs of all we declare the _WorkflowManager_ using the implementation _Classpath
     /* Load all the FSM in the classpath */
     WorkflowManager manager = new ClasspathWorkflowManager(); 
 
+Then we have to get the workflow we want to use through the _getWorkflow()_ method of the manager and specifying the name of the workflow declared in the XML (automaticDoorSystem). As usual the we set te status of the door to the default state.
+
+    /* Set the initial state */
+    AutomaticDoor door = new AutomaticDoor();
+    Workflow wf = manager.getWorkflow( "automaticDoorSystem" );
+    State state = wf.start( door );
+
