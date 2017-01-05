@@ -5,7 +5,26 @@ Finally we present a more complex example showing a real case where a finite sta
 The XML file [purchase-order.fsm.xml](https://github.com/Inspiredsoft/automata/blob/master/src/test/resources/purchase-order.fsm.xml) representing the automaton is located, as usual, in the folder [test/recourses](https://github.com/Inspiredsoft/automata/tree/master/src/test/resources) of the source code. According to the workflow whenever an order is created it is **automatically** approved or denied based on the estimated cost. 
 
 # Extended Workflow Item
-In this example the [Order](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/po/model/Order.java) class implements the interface [ExtendedWorkItem](https://github.com/Inspiredsoft/automata/blob/master/src/main/java/it/inspired/automata/model/ExtendedWorkItem.java). This interface declare an additional method _getHistories()_ returning all the transition of the order. 
+In this example the [Order](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/po/model/Order.java) class implements the interface [ExtendedWorkItem](https://github.com/Inspiredsoft/automata/blob/master/src/main/java/it/inspired/automata/model/ExtendedWorkItem.java). This interface declares an additional method _getHistories()_ returning all the transition of the order. A single transition is registered through an object of type [OrderHistory](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/po/model/OrderHistory.java) that extends the interface [Historyitem](https://github.com/Inspiredsoft/automata/blob/master/src/main/java/it/inspired/automata/model/HistoryItem.java).
+
+So the Order class is declared as follows:
+
+    public class Order implements ExtendedWorkItem<OrderHistory> {
+        private String item;			// Item to order
+        private Integer number;			// Approval number
+        private String note;			// Note
+        private Date approvalDate;		// Approval date
+        private Date cancelDate;		// Cancel date
+        private Date processDate;		// Procedd date
+        private BigDecimal paid;		// Total paid for the order
+	
+        /* Inherited from ExtendedWorkItem */
+        private String state;        // State of the order
+        private Date stateTime;	    // Starting date of the state
+        private List<OrderHistory> histories = new ArrayList<OrderHistory>(); 	// The history of the item 
+
+        /* getter and setter */
+    }
 
 # Approve or Deny
 Suppose we have loaded the workflow:
