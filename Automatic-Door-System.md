@@ -37,3 +37,18 @@ Then we have to get the workflow we want to use through the _getWorkflow()_ meth
     Workflow wf = manager.getWorkflow( "automaticDoorSystem" );
     State state = wf.start( door );
 
+    /* Create context */
+    WorkflowContext context = new WorkflowContext( door );
+
+Finally we open and close the door and ring the bell if required:
+
+    /* Open door signal */
+    Transition openTransition = state.getTransition( "open" );
+    state = manager.fire( openTransition, context );
+    ring( door );
+		
+    /* Close door signal */
+    Transition closeTransition = state.getTransition( "close" );
+    state = manager.fire( closeTransition, context );
+    ring( door );
+
