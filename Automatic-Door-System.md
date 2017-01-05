@@ -1,0 +1,1 @@
+In this section we experiments a finite state machine having a script action associated to a transition. One again the example code can be found in the [_test_](https://github.com/Inspiredsoft/automata/tree/master/src/test) section of the source code.
