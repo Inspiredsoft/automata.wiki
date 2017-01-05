@@ -61,3 +61,12 @@ The last peace of code is similar to the previous one but the current item state
 
     Going back to A  <-- printed by the action
     State A          <-- printed by the system out
+
+# Experiment
+Try changing the condition for the transition **From_A_To_B** in order to return always _FALSE_: 
+
+    .addCondition( "From_A_To_B", "return true;" )
+
+in that case the execution generate the following exception:
+
+    Exception in thread "main" java.lang.RuntimeException: No transition allowed for state A in workflow testws
