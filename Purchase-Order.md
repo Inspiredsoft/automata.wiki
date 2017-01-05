@@ -4,7 +4,11 @@ Finally we present a more complex example showing a real case where a finite sta
 
 The XML file [purchase-order.fsm.xml](https://github.com/Inspiredsoft/automata/blob/master/src/test/resources/purchase-order.fsm.xml) representing the automaton is located, as usual, in the folder [test/recourses](https://github.com/Inspiredsoft/automata/tree/master/src/test/resources) of the source code. According to the workflow whenever an order is created it is **automatically** approved or denied based on the estimated cost. 
 
-suppose we have loaded the workflow:
+# Extended Workflow Item
+In this example the [Order](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/po/model/Order.java) class implements the interface [ExtendedWorkItem](https://github.com/Inspiredsoft/automata/blob/master/src/main/java/it/inspired/automata/model/ExtendedWorkItem.java). This interface declare an additional method _getHistories()_ returning all the transition of the order. 
+
+# Approve or Deny
+Suppose we have loaded the workflow:
 
     WorkflowManager workflowManager = new ClasspathWorkflowManager();
     Workflow poWorkFlow = workflowManager.getWorkflow( "purchaseOrder" );
