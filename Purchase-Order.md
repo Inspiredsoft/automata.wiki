@@ -36,7 +36,7 @@ the actions to perform the automation described above are:
 
     /* Generate an new order for a new MacBookPro and the required budget */
     Order order = new Order("MacBook Pro");
-    Budget budget = new Budget( 10 );
+    Budget budget = new Budget( 5 );
 
 then we have to create the workflow context and sets the object:
 
@@ -57,3 +57,5 @@ and the output in the consolle is:
 
     Order for MacBook Pro approved in date 05/01/2017 05:37:35 with number 95436
     CREATED from 05/01/2017 05:37:33 to 05/01/2017 05:37:35
+
+Try changing the budget to 15 to have a different output.
