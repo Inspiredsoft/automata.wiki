@@ -1,1 +1,5 @@
-Finally we present a more complex example showing a real case where a finite stame machine can be user proficiently.
+Finally we present a more complex example showing a real case where a finite stame machine can be user proficiently. The use case analyzed is a Purchase Order managed through a process described in the following image:
+
+![po](https://cloud.githubusercontent.com/assets/3941297/21686825/1755c28a-d367-11e6-95bc-1ba980bc5de1.png)
+
+The XML representing the automaton is give, as usual, in the [recourses](https://github.com/Inspiredsoft/automata/tree/master/src/test/resources) section of the folder [test](https://github.com/Inspiredsoft/automata/tree/master/src/test) of the source code.
