@@ -2,4 +2,27 @@ Finally we present a more complex example showing a real case where a finite sta
 
 ![po](https://cloud.githubusercontent.com/assets/3941297/21686825/1755c28a-d367-11e6-95bc-1ba980bc5de1.png)
 
-The XML file [purchase-order.fsm.xml](https://github.com/Inspiredsoft/automata/blob/master/src/test/resources/purchase-order.fsm.xml) representing the automaton is located, as usual, in the folder [test/recourses](https://github.com/Inspiredsoft/automata/tree/master/src/test/resources) of the source code. According to the workflow whenever an order is created it is **automatically** approved or denied based on the estimated cost.
+The XML file [purchase-order.fsm.xml](https://github.com/Inspiredsoft/automata/blob/master/src/test/resources/purchase-order.fsm.xml) representing the automaton is located, as usual, in the folder [test/recourses](https://github.com/Inspiredsoft/automata/tree/master/src/test/resources) of the source code. According to the workflow whenever an order is created it is **automatically** approved or denied based on the estimated cost. 
+
+suppose we have loaded the workflow:
+
+    WorkflowManager workflowManager = new ClasspathWorkflowManager();
+    Workflow poWorkFlow = workflowManager.getWorkflow( "purchaseOrder" );
+
+the actions to perform the automation described above are:
+
+    /* Generate an new order for a new MacBookPro and the required budget */
+    Order order = new Order("MacBook Pro");
+    Budget budget = new Budget( 10 );
+
+then we have to create the workflow context and sets the object:
+
+    WorkflowContext workFlowContext = new WorkflowContext( order );
+    workFlowContext.setAttribute( "budget", budget );
+
+finally we start the workflow and submitting to fire the automatic transaction:
+
+    poWorkFlow.start( order );
+    workflowManager.submit( poWorkFlow, workFlowContext );
+
+ 
