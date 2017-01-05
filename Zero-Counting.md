@@ -24,3 +24,17 @@ The XML that describe such kind of machine is the following:
 
 # The Code
 The java code that uses this finite state machine can be found in the [_test_](https://github.com/Inspiredsoft/automata/tree/master/src/test/) section of the source code. In particular the class [ZeroRecognition.java](https://github.com/Inspiredsoft/automata/blob/master/src/test/java/it/inspired/automata/test/recognition/ZeroRecognition.java) is the one we are going to describe. 
+
+First of all we create the Workflow Manager and load the XML describing the machine from the path specified:
+
+    /* Load the FSM */
+    WorkflowManager manager = new WorkflowManagerImpl();
+    manager.load( new File( FSM_PATH ) );
+
+Then we create the _WorkItem_ holding the state of the machine. For semplicity the ZeroRecognition class itself implements the _WorkItem_ interface. The starting state is set according to the workflow.
+
+    /* Set the initial state */
+    ZeroRecognition machine = new ZeroRecognition();
+    Workflow wf = manager.getWorkflow( "zeroRecognition" );
+    State state = wf.start( machine );
+
