@@ -37,3 +37,14 @@ Then we create the _WorkItem_ holding the state of the machine. For semplicity t
     ZeroRecognition machine = new ZeroRecognition();
     State state = wf.start( machine );
 
+Then we create the _WorkflowContext_ using the machine as item: 
+
+    /* Create context */
+    WorkflowContext context = new WorkflowContext( machine );
+		
+Finally we loop throughout the binary sequence using each digit (0/1) as transition name: 
+    
+    for ( int i = 0; i < SEQUENCE.length(); i++ ) {
+        state = manager.fire( state, String.valueOf( SEQUENCE.charAt( i ) ), context );
+    }
+    System.out.println( machine.state + ": " + state.getDescription() );
