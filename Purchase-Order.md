@@ -84,3 +84,6 @@ The order is landed in the approval state according to the conditions associated
     </transition>
 
 The approval date and the order number is generate by the action script associated to the _**approve**_ transition. Try changing the budget to 15 to have a different output.
+
+# Process or Cancel
+These transitions are executed by a user. As the purchasing department bought the item the user can fire the action _**process**_ or if they couldn't bought it the can fire _**calcel**_.
