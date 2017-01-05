@@ -1,0 +1,1 @@
+A simple State Machine the one counting the number of zero in a binary number determining if they are even or odd.
