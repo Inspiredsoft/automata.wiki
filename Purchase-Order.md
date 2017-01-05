@@ -86,4 +86,11 @@ The order is landed in the approval state according to the conditions associated
 The approval date and the order number is generate by the action script associated to the _**approve**_ transition. Try changing the budget to 15 to have a different output.
 
 # Process or Cancel
-These transitions are executed by a user. As the purchasing department bought the item the user can fire the action _**process**_ or if they couldn't bought it the can fire _**calcel**_.
+These transitions are executed by a user. As the purchasing department bought the item the user can fire the action _**process**_ or if they couldn't bought it the can fire _**calcel**_. The application can obtain the status of the order and retrieve the transitions allowed (_getTransitions()_) in order to show them to the user (for instance using a button for each transition). In our case we print them on the consolle:
+
+    State state = poWorkFlow.getCurrentState( order );
+    System.out.println("Transitions from state " + state.getName() + ": " + state.getTransitions() );
+
+The output will be:
+
+    Transition from state APPROVED: [Process order (process: APPROVED -> PROCESSED), Calcel order (cancel: APPROVED -> CANCELLED)]
